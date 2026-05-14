@@ -1,0 +1,106 @@
+.lottery-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20rpx 0 40rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 标题区 ========== */
+.header {
+  text-align: center;
+  padding: 40rpx 0 20rpx;
+  position: relative;
+  width: 100%;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ff4500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4rpx;
+  display: block;
+}
+
+.title-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400rpx;
+  height: 80rpx;
+  background: radial-gradient(ellipse, rgba(255, 100, 50, 0.2), transparent);
+  filter: blur(20rpx);
+  pointer-events: none;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  margin-top: 8rpx;
+  display: block;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 摇奖机区 ========== */
+.machine-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 20rpx 0;
+}
+
+/* ========== 操作按钮区 ========== */
+.action-area {
+  padding: 30rpx 60rpx 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.action-area .glass-btn {
+  width: 100%;
+  box-sizing: border-box;
+  height: 108rpx;
+  font-size: 36rpx;
+  letter-spacing: 6rpx;
+  animation: pulse-glow 2s infinite;
+}
+
+/* 结束摇奖按钮 - 橙红系 */
+.action-area .glass-btn.btn-stop {
+  background: linear-gradient(135deg, rgba(255, 80, 30, 0.6), rgba(200, 40, 20, 0.6));
+  box-shadow: 0 4rpx 28rpx rgba(255, 60, 30, 0.4);
+  animation: pulse-glow-red 1.5s infinite;
+}
+
+/* 开奖按钮 - 金色 */
+.action-area .glass-btn.btn-success {
+  animation: pulse-glow-gold 1.5s infinite;
+  background: linear-gradient(135deg, rgba(255, 200, 0, 0.6), rgba(255, 150, 0, 0.6));
+  box-shadow: 0 4rpx 32rpx rgba(255, 200, 0, 0.45);
+}
+
+/* 禁用状态 */
+.action-area .glass-btn.btn-disabled {
+  animation: none;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 200, 150, 0.1);
+  color: var(--text-tertiary);
+  box-shadow: none;
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% { box-shadow: 0 4rpx 28rpx rgba(255, 60, 30, 0.35); }
+  50% { box-shadow: 0 4rpx 48rpx rgba(255, 60, 30, 0.55), 0 0 40rpx rgba(255, 100, 50, 0.2); }
+}
+
+@keyframes pulse-glow-gold {
+  0%, 100% { box-shadow: 0 4rpx 28rpx rgba(255, 200, 0, 0.35); }
+  50% { box-shadow: 0 4rpx 48rpx rgba(255, 200, 0, 0.55), 0 0 40rpx rgba(255, 180, 0, 0.2); }
+}

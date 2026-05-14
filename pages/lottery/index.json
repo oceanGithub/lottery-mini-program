@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "lottery-machine": "/components/lottery-machine/index",
+    "result-modal": "/components/result-modal/index"
+  }
+}

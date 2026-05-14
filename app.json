@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/lottery/index",
+    "pages/settings/index",
+    "pages/mine/index",
+    "pages/mine/history/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a0505",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a0505",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "rgba(255,255,255,0.5)",
+    "selectedColor": "#ffd700",
+    "backgroundColor": "rgba(26,5,5,0.95)",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/lottery/index",
+        "text": "抽奖",
+        "iconPath": "static/images/icon_lottery.png",
+        "selectedIconPath": "static/images/icon_lottery_active.png"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "设置",
+        "iconPath": "static/images/icon_settings.png",
+        "selectedIconPath": "static/images/icon_settings_active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "static/images/icon_history.png",
+        "selectedIconPath": "static/images/icon_history_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,39 @@
+<!-- 抽奖记录页 -->
+<view class="history-page">
+  <!-- 记录数 -->
+  <view class="page-header">
+    <text class="page-subtitle">共 {{records.length}} 条记录</text>
+  </view>
+
+  <!-- 清空按钮 -->
+  <view class="action-bar" wx:if="{{records.length > 0}}">
+    <view class="glass-btn btn-danger action-btn" bindtap="onClear">
+      <text>清空记录</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list">
+    <view
+      class="record-item glass-card"
+      wx:for="{{records}}"
+      wx:key="index"
+      style="animation-delay: {{index * 0.05}}s;"
+    >
+      <view class="record-ball" style="background: {{item.ball.color}};">
+        <text class="record-ball-num">{{item.ball.number}}</text>
+      </view>
+      <view class="record-info">
+        <text class="record-prize">{{item.ball.prize}}</text>
+        <text class="record-time">{{item.timeStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <view class="empty-icon">?</view>
+    <text class="empty-text">暂无抽奖记录</text>
+    <text class="empty-hint">去抽奖页面试试运气吧</text>
+  </view>
+</view>

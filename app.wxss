@@ -1,0 +1,210 @@
+/* ========================================
+   液态玻璃抽奖机 - 全局主题样式
+   ======================================== */
+
+/* CSS 变量 - 红色喜庆主题 */
+page {
+  --bg-primary: #1a0a0a;
+  --bg-secondary: #2a0e0e;
+  --bg-tertiary: #1e0808;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-light: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 200, 150, 0.18);
+  --glass-border-light: rgba(255, 200, 150, 0.28);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 230, 210, 0.8);
+  --text-tertiary: rgba(255, 210, 180, 0.5);
+  --accent-red: #ff3b3b;
+  --accent-gold: #ffd700;
+  --accent-orange: #ff8c00;
+  --glow-red: rgba(255, 60, 60, 0.4);
+  --glow-gold: rgba(255, 215, 0, 0.3);
+  --shadow-dark: rgba(0, 0, 0, 0.4);
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 48rpx;
+
+  background: linear-gradient(180deg, #1a0505 0%, #2a0a0a 40%, #1e0606 100%);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  min-height: 100vh;
+}
+
+/* ========== 液态玻璃通用样式 ========== */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1rpx solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 8rpx 32rpx var(--shadow-dark),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.1);
+  padding: 32rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+}
+
+/* ========== 发光按钮 ========== */
+
+.glass-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  padding: 0 48rpx;
+  border-radius: var(--radius-xl);
+  border: 1rpx solid var(--glass-border-light);
+  background: linear-gradient(135deg, rgba(220, 40, 40, 0.6), rgba(180, 30, 30, 0.6));
+  color: var(--text-primary);
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  box-shadow: 0 4rpx 24rpx var(--glow-red);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  animation: btn-shine 3s infinite;
+}
+
+.glass-btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.glass-btn.btn-secondary {
+  background: var(--glass-bg-light);
+  box-shadow: 0 4rpx 16rpx var(--shadow-dark);
+}
+
+.glass-btn.btn-disabled {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-tertiary);
+  box-shadow: none;
+}
+
+.glass-btn.btn-disabled::after {
+  display: none;
+}
+
+.glass-btn.btn-danger {
+  background: linear-gradient(135deg, rgba(255, 71, 87, 0.5), rgba(255, 107, 129, 0.5));
+  box-shadow: 0 4rpx 24rpx rgba(255, 71, 87, 0.3);
+}
+
+.glass-btn.btn-success {
+  background: linear-gradient(135deg, rgba(255, 180, 0, 0.6), rgba(255, 140, 0, 0.6));
+  box-shadow: 0 4rpx 24rpx rgba(255, 215, 0, 0.35);
+}
+
+/* ========== 输入框 ========== */
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 20rpx 24rpx;
+  color: var(--text-primary);
+  font-size: 28rpx;
+  transition: border-color 0.3s ease;
+}
+
+.glass-input:focus,
+.glass-input.focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 16rpx rgba(30, 144, 255, 0.2);
+}
+
+.glass-input-placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ========== 动画关键帧 ========== */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 4rpx 24rpx var(--glow-red);
+  }
+  50% {
+    box-shadow: 0 4rpx 48rpx var(--glow-red), 0 0 64rpx var(--glow-gold);
+  }
+}
+
+@keyframes btn-shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-20rpx); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-10rpx); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* ========== 工具类 ========== */
+
+.text-center { text-align: center; }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 40rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 40rpx; }
+.px-md { padding-left: 32rpx; padding-right: 32rpx; }
+.py-md { padding-top: 32rpx; padding-bottom: 32rpx; }

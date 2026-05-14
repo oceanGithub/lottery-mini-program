@@ -1,0 +1,55 @@
+<!-- 我的页面 -->
+<view class="mine-page">
+  <!-- 未登录：授权区域 -->
+  <view class="auth-section" wx:if="{{!isLoggedIn}}">
+    <view class="auth-card glass-card">
+      <text class="auth-title">授权登录</text>
+      <text class="auth-desc">选择头像和昵称完成授权</text>
+
+      <view class="auth-form">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar-preview" wx:if="{{tempAvatarUrl}}" src="{{tempAvatarUrl}}" mode="aspectFill" />
+          <view class="avatar-placeholder" wx:else>
+            <text class="avatar-icon">+</text>
+            <text class="avatar-hint">选择头像</text>
+          </view>
+        </button>
+
+        <input
+          class="glass-input nick-input"
+          placeholder="请输入昵称"
+          placeholder-class="glass-input-placeholder"
+          type="nickname"
+          value="{{nickName}}"
+          bindinput="onNickInput"
+        />
+
+        <view class="glass-btn btn-success auth-btn" bindtap="onLogin">
+          <text>确认授权</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已登录：用户信息 + 功能入口 -->
+  <view wx:if="{{isLoggedIn}}">
+    <!-- 用户信息 -->
+    <view class="profile-card glass-card">
+      <image class="profile-avatar" wx:if="{{userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view class="profile-avatar-default" wx:else>
+        <text class="profile-avatar-text">{{userInfo.nickName[0] || '?'}}</text>
+      </view>
+      <view class="profile-info">
+        <text class="profile-name">{{userInfo.nickName}}</text>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="menu-list">
+      <view class="menu-item glass-card" bindtap="goToHistory">
+        <text class="menu-text">抽奖记录</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+</view>

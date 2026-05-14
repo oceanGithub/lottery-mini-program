@@ -1,0 +1,33 @@
+<!-- 抽奖主页 -->
+<view class="lottery-page">
+  <!-- 标题区 -->
+  <view class="header">
+    <view class="title-glow"></view>
+    <text class="title">{{groupName}}</text>
+    <text class="subtitle" wx:if="{{groupCategory}}">{{groupCategory}}</text>
+  </view>
+
+  <!-- 摇奖机区 -->
+  <view class="machine-container">
+    <lottery-machine
+      id="lotteryMachine"
+      balls="{{balls}}"
+      canvasHidden="{{showResult}}"
+      bind:balldrop="onBallDrop"
+    />
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-area">
+    <view class="glass-btn {{btnStyle}}" bindtap="onBtnTap">
+      <text>{{btnText}}</text>
+    </view>
+  </view>
+
+  <!-- 开奖结果弹窗 -->
+  <result-modal
+    visible="{{showResult}}"
+    ball="{{droppedBall}}"
+    bind:close="onCloseResult"
+  />
+</view>

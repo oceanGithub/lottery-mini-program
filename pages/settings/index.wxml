@@ -1,0 +1,247 @@
+<!-- 设置页 - 奖品分组 -->
+<view class="settings-page">
+  <!-- 标题 -->
+  <view class="page-header">
+    <text class="page-title">抽奖设置</text>
+    <text class="page-subtitle">管理抽奖分组和奖品内容</text>
+  </view>
+
+  <!-- 功能设置 -->
+  <view class="setting-section">
+    <view class="setting-item glass-card">
+      <view class="setting-info">
+        <text class="setting-label">自动开奖</text>
+        <text class="setting-desc">开启后掉球自动弹出结果</text>
+      </view>
+      <switch checked="{{autoReveal}}" bindchange="onToggleAutoReveal" color="#ffd700" />
+    </view>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="action-bar">
+    <view class="glass-btn btn-secondary action-btn" bindtap="onReset">
+      <text>恢复默认</text>
+    </view>
+    <view class="glass-btn action-btn" bindtap="onShowGroupCreator">
+      <text>+ 添加分组</text>
+    </view>
+  </view>
+
+  <!-- 分组列表 -->
+  <view class="group-list">
+    <view
+      class="group-card glass-card"
+      wx:for="{{groups}}"
+      wx:key="id"
+    >
+      <!-- 分组头部 -->
+      <view class="group-header">
+        <view class="group-expand" bindtap="onExpandGroup" data-id="{{item.id}}">
+          <text class="expand-icon">{{expandedGroupId === item.id ? '▼' : '▶'}}</text>
+        </view>
+        <view class="group-info" bindtap="onExpandGroup" data-id="{{item.id}}">
+          <view class="group-name-row">
+            <text class="group-name">{{item.name}}</text>
+            <text class="group-tag" wx:if="{{item.id === 'default'}}">默认</text>
+            <text class="group-tag category-tag" wx:if="{{item.category}}">{{item.category}}</text>
+          </view>
+          <text class="group-count">{{item.balls.length}} 个球体</text>
+        </view>
+        <view class="group-actions">
+          <view class="group-btn" bindtap="onEditGroupInfo" data-id="{{item.id}}">
+            <text class="group-btn-icon">✎</text>
+          </view>
+          <view class="group-btn" wx:if="{{item.id !== 'default'}}" bindtap="onDeleteGroup" data-id="{{item.id}}">
+            <text class="group-btn-icon delete">×</text>
+          </view>
+        </view>
+        <switch
+          class="group-switch"
+          checked="{{item.enabled}}"
+          bindchange="onToggleGroup"
+          data-id="{{item.id}}"
+          color="#ffd700"
+        />
+      </view>
+
+      <!-- 展开区域：球体列表 -->
+      <view class="group-body {{expandedGroupId === item.id ? 'show' : ''}}">
+        <view class="ball-list">
+          <view
+            class="ball-item"
+            wx:for="{{item.balls}}"
+            wx:for-item="ball"
+            wx:for-index="ballIndex"
+            wx:key="id"
+            bindtap="onEditBall"
+            data-group-id="{{item.id}}"
+            data-index="{{ballIndex}}"
+          >
+            <view class="ball-color" style="background: {{ball.color}};"></view>
+            <view class="ball-info">
+              <text class="ball-number">号码: {{ball.number}}</text>
+              <text class="ball-prize">{{ball.prize}}</text>
+            </view>
+            <view class="ball-delete" catchtap="onDeleteBall" data-group-id="{{item.id}}" data-index="{{ballIndex}}">
+              <text class="delete-icon">×</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 添加球体按钮 -->
+        <view class="add-ball-btn" bindtap="onAddBall" data-group-id="{{item.id}}">
+          <text class="add-ball-icon">+</text>
+          <text class="add-ball-text">添加球体</text>
+        </view>
+
+        <!-- 分组内空状态 -->
+        <view class="empty-state" wx:if="{{item.balls.length === 0}}">
+          <text class="empty-text">暂无球体</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全局空状态 -->
+  <view class="empty-state" wx:if="{{groups.length === 0}}">
+    <text class="empty-text">暂无分组配置</text>
+    <text class="empty-hint">点击上方"添加分组"开始创建</text>
+  </view>
+
+  <!-- 创建分组弹窗 -->
+  <view class="modal-mask" wx:if="{{showGroupCreator}}" catchtap="onCloseGroupCreator">
+    <view class="modal-content" catchtap="preventTap">
+      <view class="modal-glow"></view>
+      <text class="modal-title">创建分组</text>
+      <view class="form-group">
+        <text class="form-label">分组名称</text>
+        <input
+          class="glass-input"
+          placeholder="输入分组名称"
+          placeholder-class="glass-input-placeholder"
+          value="{{groupNameInput}}"
+          bindinput="onGroupNameInput"
+          maxlength="20"
+        />
+      </view>
+      <view class="form-group">
+        <text class="form-label">分组分类</text>
+        <input
+          class="glass-input"
+          placeholder="输入分类名称（可留空）"
+          placeholder-class="glass-input-placeholder"
+          value="{{categoryInput}}"
+          bindinput="onCategoryInput"
+          maxlength="10"
+        />
+      </view>
+      <view class="modal-actions">
+        <view class="glass-btn btn-secondary modal-btn" bindtap="onCloseGroupCreator">
+          <text>取消</text>
+        </view>
+        <view class="glass-btn btn-success modal-btn" bindtap="onCreateGroup">
+          <text>创建</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑分组弹窗 -->
+  <view class="modal-mask" wx:if="{{showGroupEditor}}" catchtap="onCloseGroupEditor">
+    <view class="modal-content" catchtap="preventTap">
+      <view class="modal-glow"></view>
+      <text class="modal-title">编辑分组</text>
+      <view class="form-group">
+        <text class="form-label">分组名称</text>
+        <input
+          class="glass-input"
+          placeholder="输入分组名称"
+          placeholder-class="glass-input-placeholder"
+          value="{{editGroupNameInput}}"
+          bindinput="onEditGroupNameInput"
+          maxlength="20"
+        />
+      </view>
+      <view class="form-group">
+        <text class="form-label">分组分类</text>
+        <input
+          class="glass-input"
+          placeholder="输入分类名称（可留空）"
+          placeholder-class="glass-input-placeholder"
+          value="{{editGroupCategoryInput}}"
+          bindinput="onEditCategoryInput"
+          maxlength="10"
+        />
+      </view>
+      <view class="modal-actions">
+        <view class="glass-btn btn-secondary modal-btn" bindtap="onCloseGroupEditor">
+          <text>取消</text>
+        </view>
+        <view class="glass-btn btn-success modal-btn" bindtap="onSaveGroupInfo">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑球体弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditor}}" catchtap="onCloseEditor">
+    <view class="modal-content" catchtap="preventTap">
+      <view class="modal-glow"></view>
+      <text class="modal-title">{{editingIndex >= 0 ? '编辑球体' : '添加球体'}}</text>
+
+      <!-- 号码 -->
+      <view class="form-group">
+        <text class="form-label">球体号码</text>
+        <input
+          class="glass-input"
+          placeholder="输入号码，如 01"
+          placeholder-class="glass-input-placeholder"
+          value="{{form.number}}"
+          bindinput="onInputNumber"
+          maxlength="4"
+        />
+      </view>
+
+      <!-- 颜色 -->
+      <view class="form-group">
+        <text class="form-label">球体颜色</text>
+        <view class="color-picker">
+          <view
+            class="color-option {{form.color === item ? 'selected' : ''}}"
+            wx:for="{{presetColors}}"
+            wx:key="*this"
+            style="background: {{item}};"
+            bindtap="onSelectColor"
+            data-color="{{item}}"
+          >
+            <text class="color-check" wx:if="{{form.color === item}}">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 奖品 -->
+      <view class="form-group">
+        <text class="form-label">奖品内容</text>
+        <input
+          class="glass-input"
+          placeholder="输入奖品名称"
+          placeholder-class="glass-input-placeholder"
+          value="{{form.prize}}"
+          bindinput="onInputPrize"
+          maxlength="30"
+        />
+      </view>
+
+      <!-- 按钮 -->
+      <view class="modal-actions">
+        <view class="glass-btn btn-secondary modal-btn" bindtap="onCloseEditor">
+          <text>取消</text>
+        </view>
+        <view class="glass-btn btn-success modal-btn" bindtap="onSave">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<view class="machine-wrap">
+  <canvas
+    type="2d"
+    id="machineCanvas"
+    class="machine-canvas {{canvasHidden ? 'canvas-hidden' : ''}}"
+    style="width: {{canvasW}}px; height: {{canvasH}}px;"
+  />
+</view>

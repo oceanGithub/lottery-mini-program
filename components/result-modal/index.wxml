@@ -1,0 +1,28 @@
+<!-- 开奖结果弹窗 -->
+<view class="modal-mask {{visible ? 'show' : ''}}" catchtap="onMaskTap">
+  <view class="modal-content {{visible ? 'show' : ''}}" catchtap="preventTap">
+    <!-- 光效背景 -->
+    <view class="modal-glow"></view>
+
+    <!-- 球体展示 -->
+    <view class="ball-display" wx:if="{{ball}}">
+      <view class="ball-circle" style="background: radial-gradient(circle at 35% 35%, {{ballLightColor}}, {{ball.color}});">
+        <text class="ball-number">{{ball.number}}</text>
+      </view>
+      <view class="ball-ring"></view>
+    </view>
+
+    <!-- 奖品信息 -->
+    <view class="prize-section" wx:if="{{ball}}">
+      <text class="prize-label">恭喜获得</text>
+      <text class="prize-text">{{ball.prize}}</text>
+    </view>
+
+    <!-- 关闭按钮 -->
+    <view class="modal-actions">
+      <view class="glass-btn btn-secondary modal-btn" bindtap="onClose">
+        <text>关闭</text>
+      </view>
+    </view>
+  </view>
+</view>
