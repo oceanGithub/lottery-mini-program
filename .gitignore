@@ -3,6 +3,7 @@ project.private.config.json
 
 # Claude Code
 .claude/
+CLAUDE.md
 
 # 依赖
 node_modules/
