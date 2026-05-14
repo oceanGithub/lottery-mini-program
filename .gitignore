@@ -1,0 +1,13 @@
+# 个人开发者配置
+project.private.config.json
+
+# Claude Code
+.claude/
+
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# 系统文件
+.DS_Store
+Thumbs.db
